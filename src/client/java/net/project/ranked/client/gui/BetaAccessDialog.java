@@ -16,7 +16,7 @@ import static net.project.ranked.client.gui.UiWidgets.inRect;
  * scale using the shared {@link DuelTheme} / {@link UiWidgets} palette.
  */
 public final class BetaAccessDialog {
-	public static final String TITLE = "ЗАКРЫТАЯ АЛЬФА PPCR";
+	public static final String TITLE = "ЗАКРЫТАЯ АЛЬФА PPuchaRanked";
 	public static final String DESCRIPTION_PRIMARY =
 			"Доступ открыт только участникам закрытой альфы.";
 	public static final String DESCRIPTION_SECONDARY =

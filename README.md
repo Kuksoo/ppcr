@@ -1,6 +1,6 @@
-# PPCR — Pipucha Ranked
+# PPuchaRanked
 
-PPCR (Pipucha Ranked) is a client-side Fabric mod for Minecraft 1.21.11 that brings a competitive 1v1 PvP platform directly into the game. It connects to the PPCR backend for matchmaking, match history, profiles, leaderboards, loadouts, friends, and private duels.
+PPuchaRanked is a client-side Fabric mod for Minecraft 1.21.11 that brings a competitive 1v1 PvP platform directly into the game. It connects to the PPuchaRanked backend for matchmaking, match history, profiles, leaderboards, loadouts, friends, and private duels.
 
 ## Features
 
@@ -21,11 +21,11 @@ PPCR (Pipucha Ranked) is a client-side Fabric mod for Minecraft 1.21.11 that bri
 
 ## Closed Alpha
 
-PPCR is currently in closed alpha. Join the community and get alpha access instructions on Discord: [https://discord.gg/9ezPMcgpXz](https://discord.gg/9ezPMcgpXz).
+PPuchaRanked is currently in closed alpha. Join the community and get alpha access instructions on Discord: [https://discord.gg/9ezPMcgpXz](https://discord.gg/9ezPMcgpXz).
 
 ## Building from Source
 
-The default build targets the local development backend at `http://127.0.0.1:8080`. To build against the PPCR production backend:
+The default build targets the local development backend at `http://127.0.0.1:8080`. To build against the PPuchaRanked production backend:
 
 ```bash
 ./gradlew build -PppcrApiBaseUrl=https://ppcr.bargcraft.top
@@ -37,11 +37,11 @@ The built mod jar and sources jar are placed in `build/libs/`.
 
 ## Network & Privacy
 
-- **Authentication:** the mod authenticates the player with the PPCR backend using Mojang's `joinServer` session handshake (`MinecraftSessionService.joinServer`). The game session access token is never sent to the PPCR backend.
+- **Authentication:** the mod authenticates the player with the PPuchaRanked backend using Mojang's `joinServer` session handshake (`MinecraftSessionService.joinServer`). The game session access token is never sent to the PPuchaRanked backend.
 - **Backend connection:** the mod uses HTTP for profiles, leaderboards, match history, loadouts, friends, and invites, and keeps a WebSocket connection for real-time events and matchmaking.
 - **Configuration:** endpoints can be overridden in `config/duelranked.json` (`api_base_url`, `ws_url`, `auth_mode`, `server_id`) or with Java system properties. Default build endpoints are embedded at build time from `ppcrApiBaseUrl` / `ppcrWsUrl`.
 - **Telemetry:** error telemetry is strictly **opt-in** and **disabled by default**. It can be enabled in the mod's Settings screen ("Send error reports"). When enabled, only technical mod errors are sent to `POST /api/v1/telemetry/error`; local OS home-directory paths are masked, and the player name is attached only while authenticated and in game. Local logs stay on your machine in `logs/duelranked.log`.
 
 ## License
 
-PPCR is free software licensed under the GNU General Public License v3.0 or later (**GPL-3.0-or-later**). See [LICENSE](LICENSE) for the full license text.
+PPuchaRanked is free software licensed under the GNU General Public License v3.0 or later (**GPL-3.0-or-later**). See [LICENSE](LICENSE) for the full license text.

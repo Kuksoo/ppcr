@@ -35,7 +35,7 @@ import org.slf4j.LoggerFactory;
 public final class DuelRankedClient implements ClientModInitializer {
 	public static final String MOD_ID = "duel-ranked";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
-	private static final String DUEL_BUTTON_TOOLTIP = "PPCR";
+	private static final String DUEL_BUTTON_TOOLTIP = "PPuchaRanked";
 	private static final String MULTIPLAYER_LABEL = Component.translatable("menu.multiplayer").getString();
 
 	private static volatile DuelSession session;

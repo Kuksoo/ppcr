@@ -386,7 +386,7 @@ final class DuelMatchmakingHandler {
 			}
 			ServerAddress address = new ServerAddress(host, port);
 			String serverIp = host + ":" + port;
-			ServerData serverData = new ServerData("PPCR", serverIp, ServerData.Type.OTHER);
+			ServerData serverData = new ServerData("PPuchaRanked", serverIp, ServerData.Type.OTHER);
 			DuelQueueScreen parent = new DuelQueueScreen(session);
 			if (client.level != null || client.player != null) {
 				DuelSession.LOGGER.info("Leaving current world before connecting to match server {}:{}",

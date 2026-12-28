@@ -1,13 +1,13 @@
 # Changelog
 
-All notable changes to PPCR (Pipucha Ranked) are documented in this file.
+All notable changes to PPuchaRanked are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [0.1.0-alpha.1] - 2026-12-29
 
-Initial closed-alpha release of the PPCR client mod for Minecraft 1.21.11 (Fabric).
+Initial closed-alpha release of the PPuchaRanked client mod for Minecraft 1.21.11 (Fabric).
 
 ### Added
 
@@ -29,7 +29,7 @@ Initial closed-alpha release of the PPCR client mod for Minecraft 1.21.11 (Fabri
 
 ### Changed
 
-- Rebranded the client UI to PPCR (Pipucha Ranked) with a custom mod icon.
+- Rebranded the client UI to PPuchaRanked with a custom mod icon.
 - Telemetry is now strictly opt-in instead of enabled by default during alpha/beta.
 - Unified Alpha whitelist tooling and updated the Discord invite link.
 - Default endpoints are embedded at build time into `duelranked-build.properties`, with local development fallbacks.

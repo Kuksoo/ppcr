@@ -2,8 +2,8 @@
 	"schemaVersion": 1,
 	"id": "duel-ranked",
 	"version": "${version}",
-	"name": "PPCR",
-	"description": "PPCR (Pipucha Ranked) — competitive 1v1 PvP platform inside Minecraft 1.21.11 with ELO matchmaking, custom loadouts and round history.",
+	"name": "PPuchaRanked",
+	"description": "PPuchaRanked — competitive 1v1 PvP platform inside Minecraft 1.21.11 with ELO matchmaking, custom loadouts and round history.",
 	"authors": [
 		"kukso"
 	],

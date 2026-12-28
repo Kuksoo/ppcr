@@ -85,7 +85,7 @@ public final class DuelHubScreen extends Screen {
 	private long lastFriendRequestsFetchAtMs;
 
 	public DuelHubScreen(DuelSession session) {
-		super(Component.literal("PPCR"));
+		super(Component.literal("PPuchaRanked"));
 		this.session = session;
 	}
 
@@ -551,10 +551,10 @@ public final class DuelHubScreen extends Screen {
 		DuelTheme.drawCard(graphics, cardX, cardY, cardW, cardH);
 
 		int leftTextWidth = Math.max(20, statusX - 8 - contentX);
-		String title = "PPCR ALPHA";
+		String title = "PPuchaRanked ALPHA";
 		if (font.width(title) <= leftTextWidth) {
-			graphics.drawString(font, "PPCR", contentX, titleY, DuelTheme.TITLE, false);
-			graphics.drawString(font, " ALPHA", contentX + font.width("PPCR"), titleY,
+			graphics.drawString(font, "PPuchaRanked", contentX, titleY, DuelTheme.TITLE, false);
+			graphics.drawString(font, " ALPHA", contentX + font.width("PPuchaRanked"), titleY,
 					DuelTheme.GOLD, false);
 		} else {
 			UiWidgets.drawLeft(graphics, font, title, contentX, titleY, leftTextWidth,

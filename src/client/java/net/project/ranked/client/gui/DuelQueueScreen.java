@@ -44,7 +44,7 @@ public final class DuelQueueScreen extends Screen {
 	private final UiWidgets.ConfirmDialog confirmDialog = new UiWidgets.ConfirmDialog();
 
 	public DuelQueueScreen(DuelSession session) {
-		super(Component.literal("PPCR — Очередь"));
+		super(Component.literal("PPuchaRanked — Очередь"));
 		this.session = session;
 	}
 
@@ -347,7 +347,7 @@ public final class DuelQueueScreen extends Screen {
 		int contentX = cardX + 14;
 		int contentW = Math.max(60, cardW - 28);
 
-		graphics.drawCenteredString(font, "PPCR", cx, titleY, DuelTheme.TITLE);
+		graphics.drawCenteredString(font, "PPuchaRanked", cx, titleY, DuelTheme.TITLE);
 
 		UiWidgets.ConnectionStatus conn = UiWidgets.connectionStatus(session);
 		UiWidgets.drawStatusCentered(graphics, font, cx, statusY, conn.color, conn.text, contentW);

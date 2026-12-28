@@ -9,6 +9,7 @@ import net.minecraft.network.chat.Component;
 import net.project.ranked.client.model.WsModels;
 import net.project.ranked.client.state.DuelSession;
 import net.project.ranked.client.util.TimeUtil;
+import static net.project.ranked.client.gui.UiWidgets.valueOrDash;
 
 /**
  * Post-match summary shown after {@code MATCH_FINISHED} and disconnect from
@@ -250,10 +251,6 @@ public final class MatchResultScreen extends Screen {
 		DuelInviteToastOverlay.render(graphics, font, this, mouseX, mouseY, session);
 		FriendRequestToastOverlay.render(graphics, font, this, mouseX, mouseY, session);
 		SystemToastOverlay.render(graphics, font, this, mouseX, mouseY, session);
-	}
-
-	private static String valueOrDash(Number value) {
-		return value == null ? "—" : value.toString();
 	}
 
 	private static String shortId(String id) {

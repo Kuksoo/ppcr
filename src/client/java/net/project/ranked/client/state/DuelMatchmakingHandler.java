@@ -72,7 +72,6 @@ final class DuelMatchmakingHandler {
 	void handleWsConnected() {
 		synchronized (session.lock) {
 			session.wsConnected = true;
-			session.lastWsError = null;
 		}
 	}
 
@@ -259,8 +258,6 @@ final class DuelMatchmakingHandler {
 			session.acceptedState = null;
 			session.matchReady = null;
 			session.authToken = null;
-			session.lastCancelled = null;
-			session.lastWsError = null;
 			session.statusMessage = null;
 			session.state = DuelSession.State.MATCH_FOUND;
 			session.acceptDeadlineEpochMs = deadline;
@@ -313,8 +310,6 @@ final class DuelMatchmakingHandler {
 				// The server re-sends MATCH_ACCEPTED_STATE after a WebSocket reconnect.
 				session.state = DuelSession.State.MATCH_FOUND;
 				session.statusMessage = null;
-				session.lastCancelled = null;
-				session.lastWsError = null;
 				openScreen = true;
 			}
 		}
@@ -365,8 +360,6 @@ final class DuelMatchmakingHandler {
 			session.connectDeadlineEpochMs = deadline;
 			session.state = DuelSession.State.CONNECTING;
 			session.statusMessage = null;
-			session.lastCancelled = null;
-			session.lastWsError = null;
 			session.acceptActionPending = false;
 			session.declineActionPending = false;
 			if (ready.kitId != null && !ready.kitId.isBlank()) {
@@ -429,7 +422,6 @@ final class DuelMatchmakingHandler {
 		};
 
 		synchronized (session.lock) {
-			session.lastCancelled = cancelled;
 			if (session.state == DuelSession.State.POST_MATCH) {
 				return;
 			}
@@ -679,7 +671,6 @@ final class DuelMatchmakingHandler {
 		String code = error.code == null ? "UNKNOWN_ERROR" : error.code;
 		String message = error.message;
 		synchronized (session.lock) {
-			session.lastWsError = error;
 			session.queueActionPending = false;
 			session.acceptActionPending = false;
 			session.declineActionPending = false;

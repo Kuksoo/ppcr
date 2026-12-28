@@ -8,6 +8,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.project.ranked.client.state.DuelSession;
+import static net.project.ranked.client.gui.UiWidgets.inRect;
 
 /**
  * Modal card shown when the API rejects authentication with
@@ -153,10 +154,6 @@ public final class BetaAccessDialog {
 			lines.add("");
 		}
 		return lines;
-	}
-
-	private static boolean inRect(double mx, double my, int x, int y, int width, int height) {
-		return mx >= x && mx < x + width && my >= y && my < y + height;
 	}
 
 	private static final class Layout {

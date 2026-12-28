@@ -63,9 +63,7 @@ public final class DuelSession {
 	volatile WsModels.MatchFound matchFound;
 	volatile WsModels.MatchAcceptedState acceptedState;
 	volatile WsModels.MatchReady matchReady;
-	volatile WsModels.MatchCancelled lastCancelled;
 	volatile WsModels.MatchFinished lastFinished;
-	volatile WsModels.ErrorPayload lastWsError;
 	volatile String statusMessage;
 	volatile List<WsModels.IncomingDuelInvite> incomingDuelInvites = List.of();
 	volatile WsModels.IncomingDuelInvite pendingAcceptedInvite;
@@ -231,7 +229,6 @@ public final class DuelSession {
 		declineActionPending = false;
 		queueActionPending = false;
 		statusMessage = null;
-		lastCancelled = null;
 		pendingAcceptedInvite = null;
 	}
 
@@ -399,8 +396,6 @@ public final class DuelSession {
 			}
 			queueActionPending = true;
 			statusMessage = null;
-			lastCancelled = null;
-			lastWsError = null;
 			kit = selectedKit;
 			ranked = selectedRanked;
 		}
@@ -630,8 +625,6 @@ public final class DuelSession {
 		declineActionPending = false;
 		queueActionPending = false;
 		statusMessage = null;
-		lastCancelled = null;
-		lastWsError = null;
 	}
 
 	/**
@@ -660,10 +653,6 @@ public final class DuelSession {
 		if (inviteId != null && !inviteId.isBlank()) {
 			acceptDuelInvite(inviteId);
 		}
-	}
-
-	public WsModels.IncomingDuelInvite getPendingAcceptedInvite() {
-		return pendingAcceptedInvite;
 	}
 
 	private void setInviteErrorLocked(String message) {
@@ -877,24 +866,8 @@ public final class DuelSession {
 		return matchFound;
 	}
 
-	public WsModels.MatchAcceptedState getAcceptedState() {
-		return acceptedState;
-	}
-
-	public WsModels.MatchReady getMatchReady() {
-		return matchReady;
-	}
-
-	public WsModels.MatchCancelled getLastCancelled() {
-		return lastCancelled;
-	}
-
 	public WsModels.MatchFinished getLastFinished() {
 		return lastFinished;
-	}
-
-	public WsModels.ErrorPayload getLastWsError() {
-		return lastWsError;
 	}
 
 	public String getStatusMessage() {
@@ -916,11 +889,6 @@ public final class DuelSession {
 				incomingFriendRequest = null;
 			}
 		}
-	}
-
-	public WsModels.IncomingDuelInvite getIncomingDuelInvite() {
-		List<WsModels.IncomingDuelInvite> invites = getIncomingDuelInvites();
-		return invites.isEmpty() ? null : invites.get(0);
 	}
 
 	/** Returns all non-expired incoming duel invites in arrival order. */
@@ -1042,8 +1010,6 @@ public final class DuelSession {
 	public void clearStatusMessage() {
 		synchronized (lock) {
 			statusMessage = null;
-			lastCancelled = null;
-			lastWsError = null;
 		}
 	}
 
@@ -1065,10 +1031,6 @@ public final class DuelSession {
 
 	public long getQueueEnteredAtMs() {
 		return queueEnteredAtMs;
-	}
-
-	public String getActiveMatchId() {
-		return activeMatchId;
 	}
 
 	/**

@@ -76,14 +76,6 @@ public final class ClientLog {
 		write("WARN", category, message, null);
 	}
 
-	public static void warn(String category, String message, Throwable throwable) {
-		write("WARN", category, message, throwable);
-	}
-
-	public static void info(String category, String message) {
-		write("INFO", category, message, null);
-	}
-
 	private static void write(String level, String category, String message, Throwable throwable) {
 		// Local file logging always happens first and is independent of telemetry.
 		writeLocal(level, category, message, throwable);

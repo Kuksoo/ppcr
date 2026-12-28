@@ -316,10 +316,6 @@ public final class ApiClient {
 			return code;
 		}
 
-		public JsonObject details() {
-			return details;
-		}
-
 		/** Reads a string field from {@code error.details}, or {@code null} when absent. */
 		public String detailString(String key) {
 			if (details == null || key == null || !details.has(key)) {

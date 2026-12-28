@@ -10,6 +10,7 @@ import net.project.ranked.client.model.RestModels;
 import net.project.ranked.client.model.WsModels;
 import net.project.ranked.client.state.DuelSession;
 import net.project.ranked.client.util.TimeUtil;
+import static net.project.ranked.client.gui.UiWidgets.valueOrDash;
 
 /**
  * Main matchmaking screen: kit selection, ranked toggle, profile/ELO summary,
@@ -493,7 +494,4 @@ public final class DuelQueueScreen extends Screen {
 		return "В очереди: " + timer;
 	}
 
-	private static String valueOrDash(Number value) {
-		return value == null ? "—" : value.toString();
-	}
 }

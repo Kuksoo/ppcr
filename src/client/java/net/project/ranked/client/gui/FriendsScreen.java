@@ -14,6 +14,7 @@ import net.minecraft.network.chat.Component;
 import net.project.ranked.client.model.RestModels;
 import net.project.ranked.client.network.ApiClient;
 import net.project.ranked.client.state.DuelSession;
+import static net.project.ranked.client.gui.UiWidgets.inRect;
 
 /**
  * Friends and incoming friend requests ({@code GET /api/v1/friends},
@@ -1215,10 +1216,6 @@ public final class FriendsScreen extends Screen {
 		}
 		int matches = intValue(friend.matchesPlayed);
 		return matches <= 0 ? 0.0 : intValue(friend.wins) / (double) matches;
-	}
-
-	private static boolean inRect(double mx, double my, int x, int y, int w, int h) {
-		return mx >= x && mx < x + w && my >= y && my < y + h;
 	}
 
 	private static String describeError(Throwable cause, String fallback) {

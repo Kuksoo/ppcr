@@ -91,15 +91,6 @@ public final class SystemToastOverlay {
 		}
 	}
 
-	/** Clears all pending system toasts. */
-	public static void reset() {
-		synchronized (LOCK) {
-			entries.clear();
-			lastRenderAtMs = 0L;
-			hasLastRender = false;
-		}
-	}
-
 	public static void render(GuiGraphics graphics, Font font, Screen screen, int mouseX, int mouseY,
 			DuelSession session) {
 		render(graphics, font, screen == null ? 0 : screen.width, mouseX, mouseY, session);

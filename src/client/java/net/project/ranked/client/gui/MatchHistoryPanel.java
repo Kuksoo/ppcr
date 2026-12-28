@@ -14,6 +14,7 @@ import net.project.ranked.client.model.RestModels;
 import net.project.ranked.client.network.ApiClient;
 import net.project.ranked.client.state.DuelSession;
 import net.project.ranked.client.util.TimeUtil;
+import static net.project.ranked.client.gui.UiWidgets.inRect;
 
 /**
  * Reusable match history table with kit filter, hover highlight, pagination
@@ -409,10 +410,6 @@ final class MatchHistoryPanel {
 			return 1;
 		}
 		return Math.max(1, (response.matches.size() + pageSize - 1) / pageSize);
-	}
-
-	private static boolean inRect(double mx, double my, int rx, int ry, int rw, int rh) {
-		return mx >= rx && mx < rx + rw && my >= ry && my < ry + rh;
 	}
 
 	/** Formats an ISO timestamp as {@code DD.MM HH:MM}. */

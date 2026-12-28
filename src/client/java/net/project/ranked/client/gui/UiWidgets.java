@@ -29,6 +29,14 @@ public final class UiWidgets {
 	// Text helpers
 	// ------------------------------------------------------------------
 
+	public static String valueOrDash(Number value) {
+		return value == null ? "—" : value.toString();
+	}
+
+	public static boolean inRect(double mx, double my, int x, int y, int width, int height) {
+		return mx >= x && mx < x + width && my >= y && my < y + height;
+	}
+
 	public static String fit(Font font, String text, int maxWidth) {
 		if (text == null) {
 			return "";
@@ -123,14 +131,6 @@ public final class UiWidgets {
 		}
 		drawCentered(graphics, font, label, x + width / 2, labelY, width - 6, DuelTheme.MUTED);
 		drawCentered(graphics, font, value, x + width / 2, valueY, width - 6, valueColor);
-	}
-
-	/** Draws a 5x5 status dot followed by text; returns total width. */
-	public static int drawStatus(GuiGraphics graphics, Font font, int x, int y, int color, String text) {
-		graphics.fill(x, y + 2, x + 5, y + 7, color);
-		String label = text == null ? "" : text;
-		graphics.drawString(font, label, x + 9, y, color, false);
-		return 9 + font.width(label);
 	}
 
 	public static void drawStatusCentered(GuiGraphics graphics, Font font, int centerX, int y,
@@ -381,9 +381,9 @@ public final class UiWidgets {
 						layout.y + 12 + i * 10, DuelTheme.TEXT);
 			}
 
-			boolean confirmHovered = inDialogRect(mouseX, mouseY, layout.confirmX, layout.buttonY,
+			boolean confirmHovered = inRect(mouseX, mouseY, layout.confirmX, layout.buttonY,
 					layout.buttonWidth, layout.buttonHeight);
-			boolean cancelHovered = inDialogRect(mouseX, mouseY, layout.cancelX, layout.buttonY,
+			boolean cancelHovered = inRect(mouseX, mouseY, layout.cancelX, layout.buttonY,
 					layout.buttonWidth, layout.buttonHeight);
 			drawStyledButton(graphics, font, layout.cancelX, layout.buttonY, layout.buttonWidth,
 					layout.buttonHeight, cancelLabel, ButtonStyle.SECONDARY, true, cancelHovered, false);
@@ -398,7 +398,7 @@ public final class UiWidgets {
 			}
 			if (event.button() == 0 && screen != null) {
 				DialogLayout layout = computeLayout(screen.getFont(), screen.width, screen.height);
-				if (inDialogRect(event.x(), event.y(), layout.confirmX, layout.buttonY,
+				if (inRect(event.x(), event.y(), layout.confirmX, layout.buttonY,
 						layout.buttonWidth, layout.buttonHeight)) {
 					Runnable callback = onConfirm;
 					close();
@@ -407,7 +407,7 @@ public final class UiWidgets {
 					}
 					return true;
 				}
-				if (inDialogRect(event.x(), event.y(), layout.cancelX, layout.buttonY,
+				if (inRect(event.x(), event.y(), layout.cancelX, layout.buttonY,
 						layout.buttonWidth, layout.buttonHeight)) {
 					Runnable callback = onCancel;
 					close();
@@ -461,11 +461,6 @@ public final class UiWidgets {
 				lines.add("");
 			}
 			return lines;
-		}
-
-		private static boolean inDialogRect(double mx, double my, int x, int y,
-				int width, int height) {
-			return mx >= x && mx < x + width && my >= y && my < y + height;
 		}
 
 		private static final class DialogLayout {

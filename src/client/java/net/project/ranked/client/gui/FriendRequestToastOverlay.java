@@ -9,6 +9,7 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.project.ranked.client.model.WsModels;
 import net.project.ranked.client.network.ApiClient;
 import net.project.ranked.client.state.DuelSession;
+import static net.project.ranked.client.gui.UiWidgets.inRect;
 
 /**
  * Animated top-right incoming friend request toast shared by menu screens.
@@ -295,10 +296,6 @@ public final class FriendRequestToastOverlay {
 
 	private static float clamp01(float value) {
 		return Math.max(0.0F, Math.min(1.0F, value));
-	}
-
-	private static boolean inRect(double mx, double my, int x, int y, int width, int height) {
-		return mx >= x && mx < x + width && my >= y && my < y + height;
 	}
 
 	private static String describeError(Throwable failure, String fallback) {

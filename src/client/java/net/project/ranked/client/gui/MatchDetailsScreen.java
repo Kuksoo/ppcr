@@ -18,6 +18,7 @@ import net.project.ranked.client.network.ApiClient;
 import net.project.ranked.client.state.DuelSession;
 import net.project.ranked.client.util.TimeUtil;
 import org.joml.Matrix3x2fStack;
+import static net.project.ranked.client.gui.UiWidgets.valueOrDash;
 
 /**
  * Full match summary opened from a history row
@@ -1217,10 +1218,6 @@ public final class MatchDetailsScreen extends Screen {
 			return Long.toString(Math.round(damage));
 		}
 		return String.format(Locale.ROOT, "%.1f", damage);
-	}
-
-	private static String valueOrDash(Number value) {
-		return value == null ? "—" : value.toString();
 	}
 
 	private static String formatDateTime(String timestamp) {

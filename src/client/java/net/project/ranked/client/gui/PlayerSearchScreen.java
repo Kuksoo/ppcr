@@ -13,6 +13,7 @@ import net.minecraft.network.chat.Component;
 import net.project.ranked.client.model.RestModels;
 import net.project.ranked.client.network.ApiClient;
 import net.project.ranked.client.state.DuelSession;
+import static net.project.ranked.client.gui.UiWidgets.inRect;
 
 /**
  * Player search with live debounced autocomplete
@@ -606,10 +607,6 @@ public final class PlayerSearchScreen extends Screen {
 			graphics.setComponentTooltipForNextFrame(font, List.of(Component.literal(tooltip)),
 					mouseX, mouseY);
 		}
-	}
-
-	private static boolean inRect(double mx, double my, int x, int y, int w, int h) {
-		return mx >= x && mx < x + w && my >= y && my < y + h;
 	}
 
 	private static String describeError(Throwable cause, String fallback) {

@@ -316,13 +316,4 @@ public final class RestModels {
 	public static final class OkResponse {
 		public Boolean ok;
 	}
-
-	public static final class ErrorEnvelope {
-		public ErrorBody error;
-	}
-
-	public static final class ErrorBody {
-		public String code;
-		public String message;
-	}
 }

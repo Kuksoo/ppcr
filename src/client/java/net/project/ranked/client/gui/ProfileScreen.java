@@ -14,6 +14,7 @@ import net.project.ranked.client.model.RestModels;
 import net.project.ranked.client.network.ApiClient;
 import net.project.ranked.client.state.DuelSession;
 import net.project.ranked.client.util.TimeUtil;
+import static net.project.ranked.client.gui.UiWidgets.valueOrDash;
 
 /**
  * Player profile: own profile via {@code GET /api/v1/profile/@me} or another
@@ -932,7 +933,4 @@ public final class ProfileScreen extends Screen {
 		return UiWidgets.fit(font, kitName, maxWidth);
 	}
 
-	private static String valueOrDash(Number value) {
-		return value == null ? "—" : value.toString();
-	}
 }

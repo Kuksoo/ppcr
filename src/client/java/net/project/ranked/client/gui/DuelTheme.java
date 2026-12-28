@@ -32,7 +32,6 @@ public final class DuelTheme {
 	public static final int PRIMARY_BORDER = 0xFF34D399;
 	public static final int GOLD = 0xFFF59E0B;
 	public static final int DANGER = 0xFFEF4444;
-	public static final int DANGER_HOVER = 0xFFF87171;
 	public static final int GOOD = 0xFF34D399;
 	public static final int MID = 0xFFFBBF24;
 	public static final int BAD = 0xFFF87171;

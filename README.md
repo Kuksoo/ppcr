@@ -21,7 +21,7 @@ PPuchaRanked is a client-side Fabric mod for Minecraft 1.21.11 that brings a com
 
 ## Closed Alpha
 
-PPuchaRanked is currently in closed alpha. Join the community and get alpha access instructions on Discord: [https://discord.gg/9ezPMcgpXz](https://discord.gg/9ezPMcgpXz).
+PPuchaRanked is currently in closed alpha. Join the community and get alpha access instructions on Discord: [https://discord.gg/8F62HwTgBF](https://discord.gg/8F62HwTgBF).
 
 ## Building from Source
 

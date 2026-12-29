@@ -841,23 +841,42 @@ public final class ProfileScreen extends Screen {
 		}
 
 		// Prominent ELO value
+		boolean calibrated = Boolean.TRUE.equals(rating.isCalibrated);
 		int eloY = y + 29;
 		graphics.drawString(font, "ELO", x + 8, eloY, DuelTheme.MUTED, false);
 		int eloX = x + 8 + font.width("ELO ");
-		graphics.drawString(font, DuelTheme.formatElo(rating.elo), eloX, eloY,
-				DuelTheme.GOLD, false);
+		String eloText = DuelTheme.formatElo(rating.elo);
+		graphics.drawString(font, eloText, eloX, eloY, DuelTheme.GOLD, false);
 
-		// Right stats block
-		int statsX = x + 96;
-		int statsW = Math.max(20, x + w - 8 - statsX);
-		UiWidgets.drawLeft(graphics, font, "Пик: " + DuelTheme.formatElo(rating.peakElo),
-				statsX, y + 22, statsW, DuelTheme.MUTED);
+		// Right stats block: right-align on wide cards for calibrated ratings so
+		// the rank label next to ELO has room; keep the old offset otherwise.
+		String peakLine = "Пик: " + DuelTheme.formatElo(rating.peakElo);
 		String wl = DuelTheme.formatWinsLosses(rating);
 		String wr = "WR " + DuelTheme.formatRatingWinrate(rating);
-		UiWidgets.drawLeft(graphics, font, wl + "  •  " + wr, statsX, y + 35, statsW, DuelTheme.TEXT);
+		String statsLine = wl + "  •  " + wr;
+		int statsX = x + 96;
+		if (calibrated) {
+			int statsNeeded = Math.max(font.width(peakLine), font.width(statsLine));
+			statsX = Math.max(x + 96, x + w - 8 - statsNeeded);
+		}
+		int statsW = Math.max(20, x + w - 8 - statsX);
+		UiWidgets.drawLeft(graphics, font, peakLine, statsX, y + 22, statsW, DuelTheme.MUTED);
+		UiWidgets.drawLeft(graphics, font, statsLine, statsX, y + 35, statsW, DuelTheme.TEXT);
 
-		// Calibration progress bar (only while calibrating)
-		if (!Boolean.TRUE.equals(rating.isCalibrated)) {
+		if (calibrated && rating.elo != null) {
+			RankTier tier = RankTier.fromElo(rating.elo);
+			int rankIconX = eloX + font.width(eloText) + 8;
+			int rankTextX = rankIconX + 10 + 2;
+			int rankMaxW = statsX - 4 - rankTextX;
+			if (rankMaxW > 0) {
+				tier.drawIcon(graphics, rankIconX, eloY - 1, 10);
+				UiWidgets.drawLeft(graphics, font, tier.displayName(), rankTextX, eloY,
+						rankMaxW, tier.color());
+			}
+			UiWidgets.drawProgressBar(graphics, x + 8, y + h - 7, w - 16, 3,
+					tier.progressToNext(rating.elo), tier.color());
+		} else if (!calibrated) {
+			// Calibration progress bar (only while calibrating)
 			UiWidgets.drawProgressBar(graphics, x + 8, y + h - 7, w - 16, 3,
 					DuelTheme.calibrationProgress(rating), badgeColor);
 		}
@@ -897,11 +916,27 @@ public final class ProfileScreen extends Screen {
 		graphics.drawString(font, eloValue, eloValueX, row2Y, DuelTheme.GOLD, false);
 		int eloEnd = eloValueX + font.width(eloValue);
 
+		int statsRightX = x + w - 6;
+		int statsLeftMin = eloEnd + 6;
+		if (calibrated && rating.elo != null) {
+			RankTier tier = RankTier.fromElo(rating.elo);
+			int iconSize = 8;
+			int rankIconX = eloEnd + 6;
+			if (rankIconX + iconSize <= statsRightX) {
+				tier.drawIcon(graphics, rankIconX, row2Y, iconSize);
+				int rankTextX = rankIconX + iconSize + 2;
+				int rankMaxW = Math.max(0, statsRightX - rankTextX);
+				String fittedRank = UiWidgets.fit(font, tier.displayName(), rankMaxW);
+				if (!fittedRank.isEmpty()) {
+					graphics.drawString(font, fittedRank, rankTextX, row2Y, tier.color(), false);
+				}
+				statsLeftMin = Math.max(statsLeftMin, rankTextX + font.width(fittedRank) + 6);
+			}
+		}
 		String rightStats = "Пик " + DuelTheme.formatElo(rating.peakElo)
 				+ " · " + DuelTheme.formatWinsLosses(rating)
 				+ " · WR " + DuelTheme.formatRatingWinrate(rating);
-		int statsRightX = x + w - 6;
-		int statsMaxW = statsRightX - (eloEnd + 6);
+		int statsMaxW = statsRightX - statsLeftMin;
 		if (statsMaxW > 10) {
 			UiWidgets.drawRight(graphics, font, rightStats, statsRightX, row2Y, statsMaxW, DuelTheme.TEXT);
 		}
@@ -915,6 +950,18 @@ public final class ProfileScreen extends Screen {
 				if (barY >= row2Y + 9) {
 					UiWidgets.drawProgressBar(graphics, x + 6, barY, w - 12, 2,
 							DuelTheme.calibrationProgress(rating), badgeColor);
+				}
+			}
+		} else if (rating.elo != null) {
+			RankTier tier = RankTier.fromElo(rating.elo);
+			if (h >= 30) {
+				UiWidgets.drawProgressBar(graphics, x + 6, y + h - 5, w - 12, 3,
+						tier.progressToNext(rating.elo), tier.color());
+			} else {
+				int barY = y + h - 2;
+				if (barY >= row2Y + 9) {
+					UiWidgets.drawProgressBar(graphics, x + 6, barY, w - 12, 2,
+							tier.progressToNext(rating.elo), tier.color());
 				}
 			}
 		}

@@ -31,7 +31,7 @@ final class DuelAuthManager {
 		thread.setDaemon(true);
 		return thread;
 	});
-	static final String DEFAULT_BETA_DISCORD_URL = "https://discord.gg/9ezPMcgpXz";
+	static final String DEFAULT_BETA_DISCORD_URL = "https://discord.gg/8F62HwTgBF";
 
 	private final DuelSession session;
 	private final ClientConfig config;

@@ -78,7 +78,7 @@ public final class LeaderboardScreen extends Screen {
 		footerY = cardY + cardH - 4 - 18;
 		int availableRows = Math.max(1, (footerY - 4 - rowsTop) / ROW_HEIGHT);
 		pageSize = Math.max(1, Math.min(MAX_PAGE_SIZE, availableRows));
-		columns = UiWidgets.tableColumns(contentX, contentW, 26, 80, 36, 36, 52, 34);
+		columns = UiWidgets.tableColumns(contentX, contentW, 25, 74, 95, 30, 54, 38);
 
 		int tabGap = 4;
 		int tabWidth = Math.max(24, (Math.min(300, contentW) - tabGap * 2) / 3);
@@ -320,8 +320,26 @@ public final class LeaderboardScreen extends Screen {
 						DuelTheme.placementColor(rank));
 				UiWidgets.drawLeft(graphics, font, name, c[1], textY, c[2] - c[1] - 4,
 						Boolean.FALSE.equals(entry.isCalibrated) ? DuelTheme.MUTED : DuelTheme.TEXT);
-				UiWidgets.drawRight(graphics, font, DuelTheme.formatElo(entry.elo), c[3] - 4, textY,
-						c[3] - c[2] - 4, DuelTheme.GOLD);
+				String eloText = DuelTheme.formatElo(entry.elo);
+				int eloRight = c[3] - 4;
+				int eloMaxW = c[3] - c[2] - 4;
+				if (Boolean.TRUE.equals(entry.isCalibrated) && entry.elo != null) {
+					RankTier tier = RankTier.fromElo(entry.elo);
+					int iconSize = 8;
+					int eloWidth = Math.min(font.width(eloText), eloMaxW);
+					int rankRight = eloRight - eloWidth - 4;
+					int maxLabelW = rankRight - 2 - iconSize - (c[2] + 2);
+					if (maxLabelW > 0) {
+						String rankLabel = UiWidgets.fit(font, tier.displayName(), maxLabelW);
+						if (!rankLabel.isEmpty()) {
+							int labelX = rankRight - font.width(rankLabel);
+							int iconX = labelX - 2 - iconSize;
+							tier.drawIcon(graphics, iconX, textY, iconSize);
+							graphics.drawString(font, rankLabel, labelX, textY, tier.color(), false);
+						}
+					}
+				}
+				UiWidgets.drawRight(graphics, font, eloText, eloRight, textY, eloMaxW, DuelTheme.GOLD);
 				UiWidgets.drawRight(graphics, font, DuelTheme.formatElo(entry.peakElo), c[4] - 4, textY,
 						c[4] - c[3] - 4, DuelTheme.TEXT);
 				UiWidgets.drawLeft(graphics, font, DuelTheme.formatWinsLosses(entry.wins, entry.losses),

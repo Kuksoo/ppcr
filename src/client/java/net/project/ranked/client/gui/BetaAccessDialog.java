@@ -24,7 +24,7 @@ public final class BetaAccessDialog {
 	public static final String COPY_LABEL = "Скопировать Discord";
 	public static final String CLOSE_LABEL = "Закрыть";
 	public static final String COPY_TOAST = "Ссылка на Discord скопирована в буфер!";
-	public static final String DEFAULT_DISCORD_URL = "https://discord.gg/9ezPMcgpXz";
+	public static final String DEFAULT_DISCORD_URL = "https://discord.gg/8F62HwTgBF";
 
 	private static final int PADDING = 12;
 	private static final int TITLE_HEIGHT = 10;

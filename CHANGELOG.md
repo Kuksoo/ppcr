@@ -5,6 +5,23 @@ All notable changes to PPuchaRanked are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.0-alpha.2] - 2026-12-29
+
+### Added
+
+- Minecraft rank tiers (`Copper I-III`, `Iron I-III`, `Gold I-III`, `Emerald I-II`, `Diamond I-II`, `Netherite`) with vanilla item icons.
+- Rank badges and progress bar to the next tier in `ProfileScreen`, compact rank badges in `LeaderboardScreen`.
+- Scissor-clipped vertical slide promotion/demotion animation in `MatchResultScreen`.
+
+### Changed
+
+- Rebranded visible mod UI and metadata from PPCR to PPuchaRanked.
+- Updated default closed-alpha Discord invite URL.
+
+### Removed
+
+- Dead code, unused `DuelSession` getters, unused `maven-publish` config, and duplicated UI helpers.
+
 ## [0.1.0-alpha.1] - 2026-12-29
 
 Initial closed-alpha release of the PPuchaRanked client mod for Minecraft 1.21.11 (Fabric).
@@ -53,4 +70,5 @@ Initial closed-alpha release of the PPuchaRanked client mod for Minecraft 1.21.1
 - Limited automatic re-authentication on expired sessions to avoid request storms.
 - Local logs are kept locally in `logs/duelranked.log`; telemetry only sends technical error reports when explicitly enabled.
 
+[0.1.0-alpha.2]: https://github.com/Kuksoo/ppcr/compare/v0.1.0-alpha.1...v0.1.0-alpha.2
 [0.1.0-alpha.1]: https://github.com/Kuksoo/ppcr/releases/tag/v0.1.0-alpha.1
